@@ -41,6 +41,708 @@
 @media(max-width:700px){.lang-toggle{margin-left:10px}.nav-inner{gap:10px}.brand{margin-right:auto}}
 
 .inline-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(177,145,84,.72);text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s ease,text-decoration-color .2s ease}.inline-link:hover,.inline-link:focus-visible{color:var(--gold,#a88a55);text-decoration-color:currentColor}
+
+/* PREMIUM DESIGN PASS 1 */
+:root{--shadow-soft:0 18px 45px rgba(25,39,31,.09)}
+::selection{background:var(--gold);color:#fff}
+.nav{box-shadow:0 5px 24px rgba(20,35,27,.045)}
+.nav-links a{position:relative;padding:8px 0}
+.nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold);transition:right .25s ease}
+.nav-links a:hover:after{right:0}
+.section-head{position:relative}
+.section-head>div{position:relative}
+.section-head h2{max-width:700px}
+.hero-photo img,.about-aside img,.news-image img,.film-strip img,.work-tile img,.award-card img{border-radius:2px}
+.hero-photo img{box-shadow:var(--shadow-soft)}
+.photo-note{border-left:3px solid var(--gold)}
+.about-aside img{box-shadow:var(--shadow-soft)}
+.work-tile{transition:transform .25s ease}
+.work-tile img{transition:transform .45s ease,filter .45s ease}
+.work-tile:hover img{filter:saturate(1.06);transform:translateY(-4px)}
+.award-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+.award-card{background:rgba(255,255,255,.035);padding:18px}
+.award-card img{height:300px}
+.award-card h3{font-size:1.4rem}
+.music-copy{padding:clamp(24px,4vw,52px);border-left:1px solid rgba(32,37,33,.18)}
+.music-copy h3{font-size:clamp(2.2rem,4vw,3.2rem)}
+.music-copy p{font-size:1rem;line-height:1.9;max-width:520px}
+.journalism .news-grid{grid-template-columns:minmax(0,850px)}
+.news-copy{padding:clamp(24px,4vw,48px);border:1px solid rgba(212,189,145,.3);background:rgba(255,255,255,.025)}
+.news-copy .credit{border-color:#ffffff30}
+.btn,.lang-toggle,.menu-btn,.top-link{border-radius:2px}
+.social-row{transition:padding .2s ease,color .2s ease}
+.social-row:hover{padding-left:8px;color:#d4bd91}
+.inline-link:focus-visible,.btn:focus-visible,.nav a:focus-visible,.lang-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:700px){
+  .award-grid{grid-template-columns:1fr;max-width:520px}
+  .award-card img{height:260px}
+  .music-copy{padding:25px 0;border-left:0;border-top:1px solid var(--line)}
+  .news-copy{padding:24px}
+  .section-head{gap:18px}
+}
+@media(hover:none){
+  .work-tile:hover img{transform:none}
+}
+
+
+/* FEATURED STORY — MUCHI */
+.story-feature{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  margin-top:65px;
+  background:var(--green);
+  color:var(--white);
+  overflow:hidden;
+  box-shadow:0 20px 55px rgba(25,39,31,.12);
+}
+.story-art{
+  min-height:330px;
+  padding:32px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(145deg,#254f40,#102c24);
+  position:relative;
+  overflow:hidden;
+}
+.story-art:after{
+  content:"ম";
+  position:absolute;
+  right:8px;
+  bottom:-100px;
+  font:400 18rem 'Noto Serif Bengali',serif;
+  color:#ffffff0b;
+}
+.story-art-label,.story-art-index{
+  font-size:.68rem;
+  letter-spacing:.16em;
+  color:#d4bd91;
+  position:relative;
+  z-index:1;
+}
+.story-art-title{
+  font:600 clamp(3.8rem,8vw,6.5rem)/1.2 'Noto Serif Bengali',serif;
+  color:#f7f2e9;
+  position:relative;
+  z-index:1;
+}
+.story-copy{
+  padding:clamp(28px,5vw,58px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.story-copy .eyebrow{color:#d4bd91}
+.story-copy h3{
+  font:500 clamp(2.5rem,5vw,4rem)/1.2 'Noto Serif Bengali',serif;
+  margin:15px 0 4px;
+}
+.story-author{color:#d4bd91!important;font-size:.82rem!important}
+.story-copy>p{color:#e0e6df;font-size:.95rem;max-width:470px}
+.story-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  border-top:1px solid #ffffff35;
+  padding-top:20px;
+  margin-top:25px;
+  font-size:.76rem;
+  color:#d4bd91;
+}
+.story-footer a{font-weight:700}
+@media(max-width:700px){
+  .story-feature{grid-template-columns:1fr}
+  .story-art{min-height:240px}
+  .story-art-title{font-size:4.5rem}
+  .story-copy{padding:28px 23px}
+}
+
+
+/* MUCHI STORY IMAGE */
+.story-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  margin: 0;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.story-art-image {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.story-art-credit {
+  display: block;
+  padding: 10px 15px;
+  background: #f5f0e6;
+  color: #455044;
+  font-size: 13px;
+  text-align: right;
+  letter-spacing: .2px;
+}
+
+
+/* FULL VIEW IMAGE LIGHTBOX */
+img:not([src="hero-kamrujjaman.jpg"]) {
+  cursor: zoom-in;
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px 35px;
+  background: rgba(10, 15, 12, .94);
+}
+
+.image-lightbox.active {
+  display: flex;
+}
+
+.image-lightbox img {
+  display: block;
+  max-width: 95vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: default;
+  border-radius: 4px;
+  box-shadow: 0 12px 50px rgba(0,0,0,.35);
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .image-lightbox { padding: 55px 10px 25px; }
+  .image-lightbox img { max-width: 96vw; max-height: 85vh; }
+  .image-lightbox-close { top: 10px; right: 12px; }
+}
+
+
+
+/* PREMIUM DESIGN PASS 2 */
+
+/* Overall polish */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #d8c49a;
+  color: #173b31;
+}
+
+.wrap {
+  width: min(1160px, calc(100% - 48px));
+}
+
+/* Navigation */
+.nav {
+  background: rgba(250, 248, 242, .94);
+  border-bottom: 1px solid rgba(31, 65, 53, .10);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.brand {
+  letter-spacing: -.035em;
+}
+
+.nav-links a {
+  transition: color .25s ease, opacity .25s ease;
+}
+
+.nav-links a:hover {
+  color: #a27b3f;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  align-items: center;
+  gap: clamp(36px, 7vw, 90px);
+}
+
+.hero h1 {
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+.hero-intro {
+  max-width: 590px;
+  line-height: 1.9;
+}
+
+.hero-photo {
+  isolation: isolate;
+}
+
+.hero-photo img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.hero-photo:hover img {
+  transform: scale(1.025);
+}
+
+.photo-note {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Intro statement */
+.intro-band {
+  border-top: 1px solid rgba(31, 65, 53, .10);
+  border-bottom: 1px solid rgba(31, 65, 53, .10);
+}
+
+.intro-band p {
+  max-width: 900px;
+  line-height: 1.55;
+  letter-spacing: -.025em;
+}
+
+/* Section rhythm */
+.section {
+  padding-top: clamp(76px, 9vw, 120px);
+  padding-bottom: clamp(76px, 9vw, 120px);
+}
+
+.section-head {
+  margin-bottom: clamp(34px, 5vw, 58px);
+}
+
+.section-head h2 {
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+.section-head > p {
+  line-height: 1.85;
+}
+
+/* About */
+.about-grid {
+  align-items: start;
+  gap: clamp(30px, 6vw, 76px);
+}
+
+.about-aside img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.about-copy {
+  line-height: 1.95;
+}
+
+.about-copy .lead {
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.65;
+}
+
+/* Education and timeline */
+.timeline-item {
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.timeline-item:hover {
+  transform: translateX(5px);
+  border-color: #b99a61;
+}
+
+/* Content cards */
+.work-tile,
+.award-card {
+  overflow: hidden;
+  border: 1px solid rgba(31, 65, 53, .11);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .48);
+  transition: transform .3s ease, box-shadow .3s ease,
+              border-color .3s ease;
+}
+
+.work-tile:hover,
+.award-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(162, 123, 63, .45);
+  box-shadow: 0 18px 42px rgba(30, 48, 38, .10);
+}
+
+.work-tile img,
+.award-card img {
+  display: block;
+  width: 100%;
+  transition: transform .55s ease;
+}
+
+.work-tile:hover img,
+.award-card:hover img {
+  transform: scale(1.025);
+}
+
+/* Featured story */
+.story-feature {
+  border: 1px solid rgba(31, 65, 53, .14);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 14px 38px rgba(30, 48, 38, .07);
+}
+
+.story-copy {
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.story-copy h3 {
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+
+/* Music and theatre */
+.music-grid,
+.theatre-grid {
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.music-art {
+  min-height: 300px;
+  border-radius: 5px;
+}
+
+.music-copy,
+.theatre-copy {
+  line-height: 1.9;
+}
+
+.music-copy h3,
+.theatre-copy h3 {
+  letter-spacing: -.03em;
+}
+
+/* Awards */
+.award-card {
+  padding-bottom: 24px;
+}
+
+.award-card h3,
+.award-card p,
+.award-card .award-number {
+  margin-left: 22px;
+  margin-right: 22px;
+}
+
+/* Contact */
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-grid {
+  align-items: center;
+  gap: clamp(35px, 7vw, 90px);
+}
+
+.contact h2 {
+  letter-spacing: -.05em;
+  line-height: 1.08;
+}
+
+.social-row {
+  transition: padding .25s ease, background .25s ease;
+}
+
+.social-row:hover {
+  padding-left: 12px;
+  background: rgba(255, 255, 255, .07);
+}
+
+/* Buttons */
+.btn,
+.lang-toggle,
+.menu-btn {
+  transition: transform .2s ease, background .2s ease,
+              color .2s ease, border-color .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Image lightbox: preserve full-view behavior */
+#image-lightbox {
+  z-index: 9999;
+}
+
+#image-lightbox-preview {
+  max-width: min(94vw, 1500px);
+  max-height: 88vh;
+  object-fit: contain;
+}
+
+/* Responsive refinement */
+@media (max-width: 760px) {
+  .wrap {
+    width: min(100% - 34px, 600px);
+  }
+
+  .section {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+
+  .hero-grid {
+    gap: 34px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 58px);
+  }
+
+  .section-head {
+    gap: 15px;
+  }
+
+  .about-grid,
+  .edu-grid,
+  .music-grid,
+  .theatre-grid,
+  .contact-grid {
+    gap: 28px;
+  }
+
+  .story-copy {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+
+  .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .intro-band p {
+    font-size: 22px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* FEATURED STORIES — FOLDER */
+.featured-folder {
+  margin-top: 32px;
+  border: 1px solid rgba(31,65,53,.18);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fffdf8;
+  box-shadow: 0 10px 30px rgba(30,48,38,.055);
+}
+
+.featured-folder-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 25px;
+  cursor: pointer;
+  list-style: none;
+  transition: background .25s ease;
+}
+
+.featured-folder-header::-webkit-details-marker {
+  display: none;
+}
+
+.featured-folder-header:hover {
+  background: rgba(31,65,53,.045);
+}
+
+.featured-folder-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.featured-folder-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.featured-folder-info strong {
+  color: var(--green);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.featured-folder-info small {
+  color: #77766d;
+  font-size: .78rem;
+}
+
+.featured-folder-count {
+  color: #9b7742;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  font-weight: 700;
+}
+
+.featured-folder-toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(31,65,53,.2);
+  border-radius: 50%;
+  color: var(--green);
+  font-size: 1.25rem;
+  transition: transform .25s ease;
+}
+
+.featured-folder[open] .featured-folder-toggle {
+  transform: rotate(45deg);
+}
+
+.featured-folder-content {
+  padding: 0 20px 20px;
+  border-top: 1px solid rgba(31,65,53,.12);
+}
+
+.featured-folder-content .story-feature {
+  margin-top: 20px;
+}
+
+@media(max-width:520px) {
+  .featured-folder-header {
+    gap: 11px;
+    padding: 18px 15px;
+  }
+  .featured-folder-count {
+    font-size: .58rem;
+  }
+  .featured-folder-content {
+    padding: 0 10px 12px;
+  }
+}
+
+
+/* THEATRE — BALANCED POSTER GALLERY */
+.theatre-grid .film-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.theatre-grid .film-strip > img,
+.theatre-grid .film-strip > img:first-child {
+  grid-column: auto;
+  width: 100%;
+  height: clamp(240px, 32vw, 370px);
+  object-fit: contain;
+  object-position: center;
+  padding: 10px;
+  background: #f7f2e9;
+  border: 1px solid rgba(31,65,53,.12);
+}
+
+.theatre-grid .film-strip .daho-press {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  padding: 18px;
+  background: #f7f2e9;
+  border: 1px solid rgba(31,65,53,.12);
+}
+
+.theatre-grid .film-strip .daho-press img {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+.theatre-grid .film-strip .daho-press figcaption {
+  padding-top: 12px;
+  line-height: 1.7;
+}
+
+@media(max-width:700px) {
+  .theatre-grid .film-strip {
+    gap: 10px;
+  }
+  .theatre-grid .film-strip > img,
+  .theatre-grid .film-strip > img:first-child {
+    height: clamp(190px, 55vw, 280px);
+    padding: 6px;
+  }
+  .theatre-grid .film-strip .daho-press {
+    padding: 10px;
+  }
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></head>
 <body>
@@ -118,21 +820,54 @@
 <div class="literature-grid">
 <article class="work-tile reveal"><img alt="A handwritten or printed literary manuscript from the supplied collection" src="manuscript.jpg"/><div class="type">Manuscript / Archive</div><h3>On the written page</h3></article>
 <article class="work-tile reveal"><img alt="A moment of writing or reflection" src="writing-moment.jpg"/><div class="type">Process / Photograph</div><h3>The writer at work</h3><p>A glimpse into the personal process behind observation, thought and writing.</p></article>
-<article class="work-tile reveal"><div class="type">Archive / Coming collection</div><h3>Selected writings</h3></article>
+
 </div>
+<details class="featured-folder reveal">
+  <summary class="featured-folder-header">
+    <span class="featured-folder-icon" aria-hidden="true">📁</span>
+    <span class="featured-folder-info">
+      <strong>Featured Stories</strong>
+      <small>Selected stories, writing and literary works</small>
+    </span>
+    <span class="featured-folder-count">01 STORY</span>
+    <span class="featured-folder-toggle" aria-hidden="true">+</span>
+  </summary>
+  <div class="featured-folder-content">
+    <div class="story-feature">
+      <figure class="story-art">
+        <span class="story-art-label">FEATURED STORY</span>
+        <img class="story-art-image" src="muchi-story.jpg" alt="মুচি গল্পের প্রচ্ছদচিত্র"/>
+        <figcaption class="story-art-credit">অলংকরণ: এসএম রাকিব</figcaption>
+      </figure>
+      <div class="story-copy">
+        <div class="eyebrow">Selected writing · Short story</div>
+        <h3>মুচি</h3>
+        <p class="story-author">By Kamrujjaman Babu</p>
+        <p>A short story about dignity, work and the quiet weight of family responsibility.</p>
+        <div class="story-footer">
+          <span>Published on Bondhushava</span>
+          <a class="inline-link" href="https://www.bondhushava.com/writings/r2bnfqcgkd" target="_blank" rel="noopener noreferrer">Read the story ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
 </div></section>
 <section class="section music" id="music"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">06 / Music &amp; lyrics</div><h2>Where words find rhythm.</h2></div><p>A dedicated space for lyrics, musical collaborations and broadcast-related work.</p></div>
 <div class="music-grid">
 <div class="music-art reveal"><small>Music / Lyrics / Voice</small><div class="big-note">A line can become a song.</div><small>Md. Kamrujjaman Sarker</small></div>
-<div class="music-copy reveal"><h3>Lyricist</h3></div>
+<div class="music-copy reveal">
+<h3>Lyricist</h3>
+<p>As a lyricist, I explore the connection between language, emotion and musical expression. This section is reserved for original lyrics, audio recordings, performance photographs and related creative collaborations.</p>
+</div>
 </div>
 </div></section>
 <section class="section" id="theatre"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">07 / Theatre &amp; screenwriting</div><h2>Stories made visible.</h2></div><p>From the stage to the screen: dialogue, character conflict and the emotional architecture of a story.</p></div>
 <div class="theatre-grid">
 <div class="theatre-copy reveal"><h3>Writing for performance.</h3><p>My creative practice includes stage theatre, short-film screenwriting and my work as a playwright listed for <a class="inline-link" href="https://www.ntvbd.com/" target="_blank" rel="noopener noreferrer">NTV ↗</a>. I am interested in the way dialogue reveals character, how conflict moves a story forward and how visual choices can deepen its meaning.</p><p>As the founder of Gomti Nattaygosthi in Muradnagar, I am connected to the collaborative world of theatre and cultural activity.</p><div class="credit"><span>Playwright</span><span><a class="inline-link" href="https://www.ntvbd.com/" target="_blank" rel="noopener noreferrer">Listed for NTV ↗</a></span></div><div class="credit"><span>DAHO / Inflammation</span><span></span></div>
-<div class="credit"><span>AYESHA</span><span></span></div>
+<div class="credit"><span>AYESHA</span><span></span></div><div class="credit"><span>DAHAN / Film synopsis</span><span><a class="inline-link" href="dahan-film-synopsis.pdf" target="_blank" rel="noopener noreferrer">View synopsis ↗</a></span></div>
 <div class="credit"><span>DAHO / Inflammation</span><span><a href="https://filmfreeway.com/DahoInflammation" rel="noopener noreferrer" style="color:#9b7742;text-decoration:underline" target="_blank">Official FilmFreeway page ↗</a></span></div>
 <div class="credit"><span>Creative writing</span><span>Stage theatre &amp; short-film scripts</span></div><div class="credit"><span>Founder</span><span>Gomti Nattaygosthi, Muradnagar</span></div></div>
 <div class="film-strip reveal"><img alt="DAHO short film artwork" src="film-daho.jpg"/><img alt="Ayesha film poster" src="film-ayesha.jpg"/><figure class="daho-press"><img alt="Newspaper report about DAHO being selected for the Cefalù Film Festival in Italy" src="daho-cefalu-news.jpg"/><figcaption>A report in Dainik Alokito Shokal on DAHO’s selection for Italy’s Cefalù Film Festival.</figcaption></figure></div>
@@ -149,10 +884,16 @@
 <section class="section archive" id="archive"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">09 / Creative archive</div><h2>A living body of work.</h2></div><p>A collection of creative work across writing, lyrics, theatre and cinema.</p></div>
 <div class="archive-list reveal">
-<div class="archive-row"><div class="kind">Writing</div><div><h3>Short stories, poetry &amp; essays</h3></div></div>
+<div class="archive-row">
+  <div class="kind">Writing</div>
+  <div>
+    <h3>Short stories, poetry &amp; essays</h3>
+    <p>01. <a class="inline-link" href="https://www.bondhushava.com/writings/r2bnfqcgkd" target="_blank" rel="noopener noreferrer">মুচি ↗</a> <span>— Short Story</span></p>
+  </div>
+</div>
 <div class="archive-row"><div class="kind">Lyrics</div><div><h3>Selected lyrics &amp; recordings</h3></div></div>
 <div class="archive-row"><div class="kind">Theatre</div><div><h3>Stage works &amp; scripts</h3></div></div>
-<div class="archive-row"><div class="kind">Screen</div><div><h3>DAHO and screenwriting</h3></div></div>
+<div class="archive-row"><div class="kind">Screen</div><div><h3>DAHO and screenwriting</h3><p>01. <a class="inline-link" href="dahan-film-synopsis.pdf" target="_blank" rel="noopener noreferrer">DAHAN — Film Synopsis ↗</a></p></div></div>
 </div>
 </div></section>
 <section class="contact" id="contact"><div class="wrap contact-grid">
@@ -174,7 +915,14 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const topLink=document.querySelector('.top-link');window.addEventListener('scroll',()=>topLink.classList.toggle('show',window.scrollY>600),{passive:true});
 </script>
 <script>
-const translations = {"Md. Kamrujjaman Sarker": "মোঃ কামরুজ্জামান সরকার", "Educator · Journalist · Creative": "শিক্ষক · সাংবাদিক · সৃজনশীল ব্যক্তিত্ব", "MENU": "মেনু", "About": "পরিচিতি", "Education": "শিক্ষা", "University life": "বিশ্ববিদ্যালয়জীবন", "Journalism": "সাংবাদিকতা", "Literature": "সাহিত্য", "Music": "সংগীত", "Cinema": "চলচ্চিত্র", "Recognition": "স্বীকৃতি", "Contact": "যোগাযোগ", "বাংলা": "English", "A life shaped by learning & storytelling": "জ্ঞানচর্চা ও গল্পকথায় গড়া এক জীবন", "Educator · Journalist · Writer · Lyricist · Playwright · Screenwriter": "শিক্ষক · সাংবাদিক · লেখক · গীতিকার · নাট্যকার · চিত্রনাট্যকার", "Moving between the classroom, the newsroom and the creative page — bringing ideas, people and stories into focus.": "শ্রেণিকক্ষ, সংবাদকক্ষ ও সৃজনশীলতার জগতে বিচরণ—চিন্তা, মানুষ ও জীবনের গল্পকে তুলে ধরাই আমার পথচলা。", "Explore the story": "আমার পথচলা", "Get in touch": "যোগাযোগ করুন", "One voice. Many disciplines.": "এক কণ্ঠ, বহুমাত্রিক সৃজন", "Education · Media · Arts": "শিক্ষা · গণমাধ্যম · শিল্প", "The point of view": "আমার দৃষ্টিভঙ্গি", "“A curious mind finds its way across disciplines —": "“কৌতূহলী মন নানা সীমানা পেরিয়ে পথ খুঁজে নেয়—", "teaching, observing, writing and creating.": "শেখানো, দেখা, লেখা আর সৃষ্টির ভেতর দিয়ে।", "01 / The person": "০১ / পরিচয়", "Beyond one title.": "এক পরিচয়ের গণ্ডি ছাড়িয়ে", "A multidisciplinary professional whose work connects education, public life and the performing arts.": "শিক্ষা, জনজীবন ও সৃজনশীল শিল্পচর্চার নানা ধারাকে যুক্ত করেছে আমার কর্মযাত্রা।", "I am Md. Kamrujjaman Sarker — an educator, journalist, writer, lyricist, playwright and screenwriter. My life and work move along the bridge between the logic of numbers and the imagination of creativity.": "আমি মোঃ কামরুজ্জামান সরকার—একজন শিক্ষক, সাংবাদিক, লেখক, গীতিকার, নাট্যকার ও চিত্রনাট্যকার। সংখ্যার যুক্তি আর সৃজনশীল কল্পনার সেতুবন্ধনে এগিয়ে চলে আমার জীবন ও কর্ম।", "Though my journey spans teaching, journalism, literature, theatre, music and screenwriting, a single thread binds my endeavours together: translating human thought, social reality and emotional depth into words, melodies and visuals.": "শিক্ষকতা, সাংবাদিকতা, সাহিত্য, থিয়েটার, সংগীত ও চিত্রনাট্য—বিচিত্র এই পথগুলোর ভেতর একটি অভিন্ন সুর রয়েছে: মানুষের ভাবনা, সমাজের বাস্তবতা ও অনুভূতির গভীরতাকে শব্দ, সুর ও দৃশ্যে রূপ দেওয়া।", "Holding Honours and Master’s degrees in Mathematics along with NTRCA certification, I have been dedicated to teaching for many years. Alongside my teaching experience at Gopalnagar High School and Banguri High School, I currently run Jaamaan’s Classroom Academic Care in Debidwar. To me, teaching is a living medium for exchanging ideas and walking alongside the next generation.": "গণিতে স্নাতক (সম্মান) ও স্নাতকোত্তর ডিগ্রি এবং এনটিআরসিএ সনদ নিয়ে দীর্ঘদিন ধরে শিক্ষকতার সঙ্গে যুক্ত আছি। গোপালনগর হাই স্কুল ও বাঙ্গুরি হাই স্কুলে পাঠদানের অভিজ্ঞতার পাশাপাশি বর্তমানে দেবিদ্বারে ‘জামান’স ক্লাসরুম একাডেমিক কেয়ার’ পরিচালনা করছি। আমার কাছে শিক্ষকতা কেবল পেশা নয়—নতুন প্রজন্মের সঙ্গে জ্ঞান ও ভাবনা বিনিময়ের এক জীবন্ত পথ।", "I currently serve as News Editor at Desherbarta24.com. Grounded in truth and objectivity, I strive to document contemporary events, human struggles and stories of change. Daily observation and the habit of keeping a regular diary nourish my reflections.": "বর্তমানে Desherbarta24.com-এর বার্তা সম্পাদক হিসেবে দায়িত্ব পালন করছি। সত্য ও বস্তুনিষ্ঠতার ভিত্তিতে সমসাময়িক ঘটনা, মানুষের সংগ্রাম ও পরিবর্তনের গল্প তুলে ধরার চেষ্টা করি। প্রতিদিনের পর্যবেক্ষণ এবং নিয়মিত ডায়েরি লেখার অভ্যাস আমার ভাবনাকে সমৃদ্ধ করে।", "I love working with words — from short stories, poetry and columns to original song lyrics and scripts for stage plays and short films. I previously worked as Regional Program Director at Bangladesh Betar Cumilla and served as a listed playwright for NTV. Reading continues to enrich my perspective and open new horizons of thought.": "শব্দের সঙ্গে আমার নিবিড় সম্পর্ক—ছোটগল্প, কবিতা, কলাম, মৌলিক গানের কথা, মঞ্চনাটক ও স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য—বিভিন্ন মাধ্যমে গল্প বলার চেষ্টা করি। বাংলাদেশ বেতার, কুমিল্লায় আঞ্চলিক অনুষ্ঠান পরিচালক হিসেবে দায়িত্ব পালন করেছি এবং এনটিভির তালিকাভুক্ত নাট্যকার হিসেবে যুক্ত ছিলাম। বইপড়া আমার চিন্তা ও দৃষ্টিভঙ্গিকে প্রতিনিয়ত প্রসারিত করে।", "“Translating human thought, social reality and emotional depth into words, melodies and visuals.”": "“মানুষের ভাবনা, সমাজের বাস্তবতা ও অনুভূতির গভীরতাকে শব্দ, সুর ও দৃশ্যে রূপ দেওয়া।”", "This website is an open archive of my writings, lyrics, reflections and creative journey. I hope the works shared here resonate with your thoughts in one way or another.": "এই ওয়েবসাইট আমার লেখা, গান, ভাবনা ও সৃজনযাত্রার এক উন্মুক্ত সংকলন। এখানে থাকা কাজগুলো পাঠকের ভাবনার সঙ্গে কোনো না কোনোভাবে সেতুবন্ধন গড়ে তুলবে—এই প্রত্যাশা।", "02 / Teaching & education": "০২ / শিক্ষকতা ও শিক্ষা", "Learning that lasts.": "যে শিক্ষা পথ দেখায়", "Academic grounding, classroom experience and a commitment to making learning clear, engaging and accessible.": "শিক্ষার ভিত, শ্রেণিকক্ষের অভিজ্ঞতা এবং শেখাকে সহজ, আনন্দময় ও সবার কাছে পৌঁছে দেওয়ার অঙ্গীকার।", "Academic": "শিক্ষাগত যোগ্যতা", "Honours in Mathematics": "গণিতে স্নাতক (সম্মান)", "Master’s in Mathematics": "গণিতে স্নাতকোত্তর", "Credential": "সনদ", "NTRCA Certified": "এনটিআরসিএ সনদপ্রাপ্ত", "Teaching": "শিক্ষকতা", "Gopalnagar High School": "গোপালনগর হাই স্কুল", "Banguri High School": "বাঙ্গুরি হাই স্কুল", "Banguri High School ↗": "বাঙ্গুরি হাই স্কুল ↗", "Founder": "প্রতিষ্ঠাতা", "Jaamaan’s Classroom Academic Care": "জামান’স ক্লাসরুম একাডেমিক কেয়ার", "Teaching philosophy": "শিক্ষাদর্শন", "Make knowledge understandable. Make curiosity welcome.": "জ্ঞান হোক সহজবোধ্য, কৌতূহল হোক স্বাগত।", "Good teaching is more than delivering a lesson. It is the work of building confidence, encouraging questions and helping learners connect concepts to the world around them.": "ভালো শিক্ষকতা কেবল পাঠ বুঝিয়ে দেওয়া নয়। এটি আত্মবিশ্বাস গড়ে তোলা, প্রশ্ন করতে উৎসাহ দেওয়া এবং শেখা বিষয়গুলোর সঙ্গে বাস্তব পৃথিবীর যোগসূত্র তৈরি করার কাজ।", "In mathematics especially, clarity and patient guidance can turn difficulty into discovery.": "বিশেষ করে গণিতে, স্পষ্ট ব্যাখ্যা ও ধৈর্যশীল দিকনির্দেশনা কঠিন বিষয়কেও আবিষ্কারের আনন্দে বদলে দিতে পারে।", "03 / Journalism": "০৩ / সাংবাদিকতা", "Witness. Question. Record.": "দেখি। প্রশ্ন করি। লিপিবদ্ধ করি।", "An editorial space for observation, public-interest reporting and the stories that shape everyday life.": "সমাজ পর্যবেক্ষণ, জনস্বার্থের সংবাদ এবং মানুষের দৈনন্দিন জীবন গড়ে তোলা গল্পের পরিসর।", "Newsroom / Current position": "সংবাদকক্ষ / বর্তমান দায়িত্ব", "News Editor": "বার্তা সম্পাদক", "Journalism begins with attention: listening carefully, noticing what others may overlook and documenting events with responsibility. My journalistic practice is informed by observation, diary-writing and an interest in social documentation.": "সাংবাদিকতার শুরু মনোযোগ দিয়ে—মন দিয়ে শোনা, অন্যের চোখ এড়িয়ে যাওয়া বিষয় খেয়াল করা এবং দায়িত্বশীলতার সঙ্গে ঘটনা লিপিবদ্ধ করা। পর্যবেক্ষণ, ডায়েরি লেখা ও সমাজের নানা বাস্তবতার প্রতি আগ্রহ আমার সাংবাদিকতার চর্চাকে সমৃদ্ধ করে।", "Reporting · Editing · Social documentation": "প্রতিবেদন · সম্পাদনা · সমাজচিত্র", "04 / University life & cultural journey": "০৪ / বিশ্ববিদ্যালয়জীবন ও সাংস্কৃতিক অভিযাত্রা", "Where creativity took shape.": "যেখানে সৃজনশীলতার শুরু", "Theatre and singing are part of the university-life chapter of this journey, rather than being presented as current professional credits.": "থিয়েটার ও সংগীতচর্চা আমার বিশ্ববিদ্যালয়জীবনের অংশ—বর্তমান পেশাগত কাজ হিসেবে নয়।", "An early chapter of learning, participation and creative exploration.": "শেখা, অংশগ্রহণ ও সৃজনশীল অনুসন্ধানের এক অধ্যায়।", "05 / Writing & literature": "০৫ / লেখালেখি ও সাহিত্য", "Words, kept alive.": "শব্দে বেঁচে থাকে ভাবনা", "Stories, poems, columns, essays and reflections — a literary archive designed to grow with the work.": "গল্প, কবিতা, কলাম, প্রবন্ধ ও ব্যক্তিগত উপলব্ধির সাহিত্যভুবন।", "Manuscript / Archive": "পাণ্ডুলিপি / সংকলন", "On the written page": "লেখার পাতায়", "Process / Photograph": "সৃজনপ্রক্রিয়া", "The writer at work": "লেখালেখির মুহূর্ত", "A glimpse into the personal process behind observation, thought and writing.": "পর্যবেক্ষণ, ভাবনা ও লেখার অন্তরঙ্গ মুহূর্তের এক ঝলক।", "Selected writings": "নির্বাচিত লেখা", "06 / Music & lyrics": "০৬ / সংগীত ও গীতিকথা", "Where words find rhythm.": "শব্দ যেখানে সুর খুঁজে পায়", "A dedicated space for lyrics, musical collaborations and broadcast-related work.": "গানের কথা, সংগীত-সহযোগিতা ও বেতার-সংশ্লিষ্ট কাজের পরিসর।", "Music / Lyrics / Voice": "সংগীত / গীতিকথা / কণ্ঠ", "A line can become a song.": "একটি পঙ্‌ক্তিই হয়ে উঠতে পারে গান।", "Lyricist": "গীতিকার", "As a lyricist, he works at the meeting point of language, emotion and musical expression. This section is reserved for original lyrics, audio recordings, performance photographs and related creative collaborations.": "গীতিকার হিসেবে আমি ভাষা, অনুভূতি ও সুরের মিলনস্থলে কাজ করি। এই অংশে আমার মৌলিক গানের কথা, অডিও, পরিবেশনার ছবি ও সৃজনশীল সহযোগিতার কাজ স্থান পাবে।", "07 / Theatre & screenwriting": "০৭ / নাটক ও চিত্রনাট্য", "Stories made visible.": "গল্পের দৃশ্যরূপ", "From the stage to the screen: dialogue, character conflict and the emotional architecture of a story.": "মঞ্চ থেকে পর্দা—সংলাপ, চরিত্রের দ্বন্দ্ব ও গল্পের আবেগময় নির্মাণ।", "Writing for performance.": "মঞ্চ ও পর্দার জন্য লেখা।", "My creative practice includes stage theatre, short-film screenwriting and my work as a playwright listed for NTV ↗. I am interested in the way dialogue reveals character, how conflict moves a story forward and how visual choices can deepen its meaning.": "তাঁর সৃজনচর্চায় রয়েছে মঞ্চনাটক, স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য এবং এনটিভির তালিকাভুক্ত নাট্যকার হিসেবে কাজ। সংলাপের ভেতর দিয়ে চরিত্রের প্রকাশ, দ্বন্দ্বের মধ্য দিয়ে গল্পের অগ্রযাত্রা এবং দৃশ্যভাষার তাৎপর্য তাঁকে আকৃষ্ট করে।", "As the founder of Gomti Nattaygosthi in Muradnagar, I am connected to the collaborative world of theatre and cultural activity.": "মুরাদনগরে গোমতী নাট্যগোষ্ঠীর প্রতিষ্ঠাতা হিসেবে আমি সম্মিলিত নাট্যচর্চা ও সাংস্কৃতিক কর্মকাণ্ডের সঙ্গে যুক্ত।", "Playwright": "নাট্যকার", "Listed for NTV": "এনটিভির তালিকাভুক্ত নাট্যকার", "DAHO / Inflammation": "দাহ / DAHO", "AYESHA": "আয়েশা", "Official FilmFreeway page ↗": "FilmFreeway-এ চলচ্চিত্রের পৃষ্ঠা ↗", "Creative writing": "সৃজনশীল লেখালেখি", "Stage theatre & short-film scripts": "মঞ্চনাটক ও স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য", "Gomti Nattaygosthi, Muradnagar": "গোমতী নাট্যগোষ্ঠী, মুরাদনগর", "DAHO নির্বাচিত ইতালির Cefalù Film Festival-এ": "ইতালির Cefalù Film Festival-এ নির্বাচিত দাহ", "08 / Achievements & recognition": "০৮ / অর্জন ও স্বীকৃতি", "Work acknowledged.": "কর্মের স্বীকৃতি।", "Recognition across film, culture and creative leadership.": "চলচ্চিত্র, সংস্কৃতি ও সৃজনশীল নেতৃত্বের স্বীকৃতি।", "01 / FILM RECOGNITION": "০১ / চলচ্চিত্রে স্বীকৃতি", "Calcutta International Cult Film Festival 2022 · Champion in the Inflammation category.": "ক্যালকাটা ইন্টারন্যাশনাল কাল্ট ফিল্ম ফেস্টিভ্যাল ২০২২ · ইনফ্লামেশন বিভাগে চ্যাম্পিয়ন।", "02 / FESTIVAL ARCHIVE": "০২ / চলচ্চিত্র উৎসব", "Third Bangladesh Short & Documentary Film Festival": "তৃতীয় বাংলাদেশ শর্ট অ্যান্ড ডকুমেন্টারি ফিল্ম ফেস্টিভ্যাল", "Bangladesh Shilpakala Academy · Drama and Film Department · First Prize": "বাংলাদেশ শিল্পকলা একাডেমি · নাট্য ও চলচ্চিত্র বিভাগ · প্রথম পুরস্কার", "09 / Creative archive": "০৯ / সৃজন-সংকলন", "A living body of work.": "সৃজনের চলমান ভুবন।", "A collection of creative work across writing, lyrics, theatre and cinema.": "লেখালেখি, গীতিকথা, নাট্যচর্চা ও চলচ্চিত্রের সৃজনসম্ভার।", "Writing": "লেখালেখি", "Short stories, poetry & essays": "ছোটগল্প, কবিতা ও প্রবন্ধ", "Lyrics": "গানের কথা", "Selected lyrics & recordings": "নির্বাচিত গীতিকথা ও রেকর্ডিং", "Theatre": "নাট্যচর্চা", "Stage works & scripts": "মঞ্চনাটক ও চিত্রনাট্য", "Screen": "চলচ্চিত্র", "DAHO and screenwriting": "দাহ ও চিত্রনাট্য", "10 / Contact & social": "১০ / যোগাযোগ", "Let’s begin": "শুরু হোক", "a conversation.": "একটি আলাপ।", "For educational, journalistic, literary, music, theatre and screen-related correspondence, connect through the profiles below.": "শিক্ষা, সাংবাদিকতা, সাহিত্য, সংগীত, নাট্যচর্চা ও চলচ্চিত্র-সংশ্লিষ্ট যোগাযোগের জন্য নিচের মাধ্যমে আমার সঙ্গে যুক্ত হতে পারেন।", "FilmFreeway — DAHO / Inflammation": "FilmFreeway — দাহ / DAHO", "View film page ↗": "চলচ্চিত্রের পৃষ্ঠা দেখুন ↗", "Education · Journalism · Literature · Music · Theatre · Cinema": "শিক্ষা · সাংবাদিকতা · সাহিত্য · সংগীত · নাটক · চলচ্চিত্র", "↑ TOP": "↑ ওপরে", "©": "©", "Md. Kamrujjaman Sarker": "মোঃ কামরুজ্জামান সরকার", "Archive / Coming collection": "সাহিত্য সংকলন", "Theatre and singing were part of my university years, alongside academic life.": "বিশ্ববিদ্যালয়জীবনে পড়াশোনার পাশাপাশি মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনশীল যাত্রার অংশ।", "A report in Dainik Alokito Shokal on DAHO’s selection for Italy’s Cefalù Film Festival.": "ইতালির Cefalù Film Festival-এ দাহ চলচ্চিত্র নির্বাচিত হওয়ার সংবাদ প্রকাশিত হয় দৈনিক আলোকিত সকাল-এ।", "Md. Kamrujjaman Sarker | Official Portfolio": "মোঃ কামরুজ্জামান সরকার | ব্যক্তিগত ওয়েবসাইট", "Md. Kamrujjaman Sarker.": "মোঃ কামরুজ্জামান সরকার।", "বিশ্ববিদ্যালয়জীবনে মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনশীল যাত্রার গুরুত্বপূর্ণ অংশ। সেই সময়ের সাংস্কৃতিক অংশগ্রহণ আজও আমার ভাবনা ও শিল্পবোধকে সমৃদ্ধ করে।": "বিশ্ববিদ্যালয়জীবনে মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনশীল যাত্রার গুরুত্বপূর্ণ অংশ। সেই সময়ের সাংস্কৃতিক অংশগ্রহণ আজও আমার ভাবনা ও শিল্পবোধকে সমৃদ্ধ করে।", "My creative practice includes stage theatre, short-film screenwriting and my work as a playwright listed for": "মঞ্চনাটক, স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য এবং এনটিভির তালিকাভুক্ত নাট্যকার হিসেবে কাজ—এসবই আমার সৃজনচর্চার অংশ।", "I am interested in the way dialogue reveals character, how conflict moves a story forward and how visual choices can deepen its meaning.": "সংলাপের ভেতর দিয়ে চরিত্রের প্রকাশ, দ্বন্দ্বের মধ্য দিয়ে গল্পের অগ্রযাত্রা এবং দৃশ্যভাষার তাৎপর্য আমাকে আকৃষ্ট করে।", "Theatre and singing were part of his university years, alongside academic life.": "বিশ্ববিদ্যালয়জীবনে পড়াশোনার পাশাপাশি মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনযাত্রার অংশ।", "Gopalnagar High School ↗": "গোপালনগর হাই স্কুল ↗", "Desherbarta24.com ↗": "Desherbarta24.com ↗", "Previous role": "পূর্ববর্তী দায়িত্ব", "Bangladesh Betar ↗": "বাংলাদেশ বেতার ↗", "NTV ↗": "এনটিভি ↗", "Listed for NTV ↗": "এনটিভির তালিকাভুক্ত নাট্যকার ↗", "”": "”", "MD.": "এমডি.", ". I am interested in the way dialogue reveals character, how conflict moves a story forward and how visual choices can deepen its meaning.": "। সংলাপের ভেতর দিয়ে চরিত্রের প্রকাশ, দ্বন্দ্বের মধ্য দিয়ে গল্পের অগ্রযাত্রা এবং দৃশ্যভাষার তাৎপর্য আমাকে আকৃষ্ট করে।"};
+const translations = {"Md. Kamrujjaman Sarker": "মোঃ কামরুজ্জামান সরকার", "Educator · Journalist · Creative": "শিক্ষক · সাংবাদিক · সৃজনশীল ব্যক্তিত্ব", "MENU": "মেনু", "About": "পরিচিতি", "Education": "শিক্ষা", "University life": "বিশ্ববিদ্যালয়জীবন", "Journalism": "সাংবাদিকতা", "Literature": "সাহিত্য", "Music": "সংগীত", "Cinema": "চলচ্চিত্র", "Recognition": "স্বীকৃতি", "Contact": "যোগাযোগ", "বাংলা": "English", "A life shaped by learning & storytelling": "জ্ঞানচর্চা ও গল্পকথায় গড়া এক জীবন", "Educator · Journalist · Writer · Lyricist · Playwright · Screenwriter": "শিক্ষক · সাংবাদিক · লেখক · গীতিকার · নাট্যকার · চিত্রনাট্যকার", "Moving between the classroom, the newsroom and the creative page — bringing ideas, people and stories into focus.": "শ্রেণিকক্ষ, সংবাদকক্ষ ও সৃজনশীলতার জগতে বিচরণ—চিন্তা, মানুষ ও জীবনের গল্পকে তুলে ধরাই আমার পথচলা。", "Explore the story": "আমার পথচলা", "Get in touch": "যোগাযোগ করুন", "One voice. Many disciplines.": "এক কণ্ঠ, বহুমাত্রিক সৃজন", "Education · Media · Arts": "শিক্ষা · গণমাধ্যম · শিল্প", "The point of view": "আমার দৃষ্টিভঙ্গি", "“A curious mind finds its way across disciplines —": "“কৌতূহলী মন নানা সীমানা পেরিয়ে পথ খুঁজে নেয়—", "teaching, observing, writing and creating.": "শেখানো, দেখা, লেখা আর সৃষ্টির ভেতর দিয়ে।", "01 / The person": "০১ / পরিচয়", "Beyond one title.": "এক পরিচয়ের গণ্ডি ছাড়িয়ে", "A multidisciplinary professional whose work connects education, public life and the performing arts.": "শিক্ষা, জনজীবন ও সৃজনশীল শিল্পচর্চার নানা ধারাকে যুক্ত করেছে আমার কর্মযাত্রা।", "I am Md. Kamrujjaman Sarker — an educator, journalist, writer, lyricist, playwright and screenwriter. My life and work move along the bridge between the logic of numbers and the imagination of creativity.": "আমি মোঃ কামরুজ্জামান সরকার—একজন শিক্ষক, সাংবাদিক, লেখক, গীতিকার, নাট্যকার ও চিত্রনাট্যকার। সংখ্যার যুক্তি আর সৃজনশীল কল্পনার সেতুবন্ধনে এগিয়ে চলে আমার জীবন ও কর্ম।", "Though my journey spans teaching, journalism, literature, theatre, music and screenwriting, a single thread binds my endeavours together: translating human thought, social reality and emotional depth into words, melodies and visuals.": "শিক্ষকতা, সাংবাদিকতা, সাহিত্য, থিয়েটার, সংগীত ও চিত্রনাট্য—বিচিত্র এই পথগুলোর ভেতর একটি অভিন্ন সুর রয়েছে: মানুষের ভাবনা, সমাজের বাস্তবতা ও অনুভূতির গভীরতাকে শব্দ, সুর ও দৃশ্যে রূপ দেওয়া।", "Holding Honours and Master’s degrees in Mathematics along with NTRCA certification, I have been dedicated to teaching for many years. Alongside my teaching experience at Gopalnagar High School and Banguri High School, I currently run Jaamaan’s Classroom Academic Care in Debidwar. To me, teaching is a living medium for exchanging ideas and walking alongside the next generation.": "গণিতে স্নাতক (সম্মান) ও স্নাতকোত্তর ডিগ্রি এবং এনটিআরসিএ সনদ নিয়ে দীর্ঘদিন ধরে শিক্ষকতার সঙ্গে যুক্ত আছি। গোপালনগর হাই স্কুল ও বাঙ্গুরি হাই স্কুলে পাঠদানের অভিজ্ঞতার পাশাপাশি বর্তমানে দেবিদ্বারে ‘জামান’স ক্লাসরুম একাডেমিক কেয়ার’ পরিচালনা করছি। আমার কাছে শিক্ষকতা কেবল পেশা নয়—নতুন প্রজন্মের সঙ্গে জ্ঞান ও ভাবনা বিনিময়ের এক জীবন্ত পথ।", "I currently serve as News Editor at Desherbarta24.com. Grounded in truth and objectivity, I strive to document contemporary events, human struggles and stories of change. Daily observation and the habit of keeping a regular diary nourish my reflections.": "বর্তমানে Desherbarta24.com-এর বার্তা সম্পাদক হিসেবে দায়িত্ব পালন করছি। সত্য ও বস্তুনিষ্ঠতার ভিত্তিতে সমসাময়িক ঘটনা, মানুষের সংগ্রাম ও পরিবর্তনের গল্প তুলে ধরার চেষ্টা করি। প্রতিদিনের পর্যবেক্ষণ এবং নিয়মিত ডায়েরি লেখার অভ্যাস আমার ভাবনাকে সমৃদ্ধ করে।", "I love working with words — from short stories, poetry and columns to original song lyrics and scripts for stage plays and short films. I previously worked as Regional Program Director at Bangladesh Betar Cumilla and served as a listed playwright for NTV. Reading continues to enrich my perspective and open new horizons of thought.": "শব্দের সঙ্গে আমার নিবিড় সম্পর্ক—ছোটগল্প, কবিতা, কলাম, মৌলিক গানের কথা, মঞ্চনাটক ও স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য—বিভিন্ন মাধ্যমে গল্প বলার চেষ্টা করি। বাংলাদেশ বেতার, কুমিল্লায় আঞ্চলিক অনুষ্ঠান পরিচালক হিসেবে দায়িত্ব পালন করেছি এবং এনটিভির তালিকাভুক্ত নাট্যকার হিসেবে যুক্ত ছিলাম। বইপড়া আমার চিন্তা ও দৃষ্টিভঙ্গিকে প্রতিনিয়ত প্রসারিত করে।", "“Translating human thought, social reality and emotional depth into words, melodies and visuals.”": "“মানুষের ভাবনা, সমাজের বাস্তবতা ও অনুভূতির গভীরতাকে শব্দ, সুর ও দৃশ্যে রূপ দেওয়া।”", "This website is an open archive of my writings, lyrics, reflections and creative journey. I hope the works shared here resonate with your thoughts in one way or another.": "এই ওয়েবসাইট আমার লেখা, গান, ভাবনা ও সৃজনযাত্রার এক উন্মুক্ত সংকলন। এখানে থাকা কাজগুলো পাঠকের ভাবনার সঙ্গে কোনো না কোনোভাবে সেতুবন্ধন গড়ে তুলবে—এই প্রত্যাশা।", "02 / Teaching & education": "০২ / শিক্ষকতা ও শিক্ষা", "Learning that lasts.": "যে শিক্ষা পথ দেখায়", "Academic grounding, classroom experience and a commitment to making learning clear, engaging and accessible.": "শিক্ষার ভিত, শ্রেণিকক্ষের অভিজ্ঞতা এবং শেখাকে সহজ, আনন্দময় ও সবার কাছে পৌঁছে দেওয়ার অঙ্গীকার।", "Academic": "শিক্ষাগত যোগ্যতা", "Honours in Mathematics": "গণিতে স্নাতক (সম্মান)", "Master’s in Mathematics": "গণিতে স্নাতকোত্তর", "Credential": "সনদ", "NTRCA Certified": "এনটিআরসিএ সনদপ্রাপ্ত", "Teaching": "শিক্ষকতা", "Gopalnagar High School": "গোপালনগর হাই স্কুল", "Banguri High School": "বাঙ্গুরি হাই স্কুল", "Banguri High School ↗": "বাঙ্গুরি হাই স্কুল ↗", "Founder": "প্রতিষ্ঠাতা", "Jaamaan’s Classroom Academic Care": "জামান’স ক্লাসরুম একাডেমিক কেয়ার", "Teaching philosophy": "শিক্ষাদর্শন", "Make knowledge understandable. Make curiosity welcome.": "জ্ঞান হোক সহজবোধ্য, কৌতূহল হোক স্বাগত।", "Good teaching is more than delivering a lesson. It is the work of building confidence, encouraging questions and helping learners connect concepts to the world around them.": "ভালো শিক্ষকতা কেবল পাঠ বুঝিয়ে দেওয়া নয়। এটি আত্মবিশ্বাস গড়ে তোলা, প্রশ্ন করতে উৎসাহ দেওয়া এবং শেখা বিষয়গুলোর সঙ্গে বাস্তব পৃথিবীর যোগসূত্র তৈরি করার কাজ।", "In mathematics especially, clarity and patient guidance can turn difficulty into discovery.": "বিশেষ করে গণিতে, স্পষ্ট ব্যাখ্যা ও ধৈর্যশীল দিকনির্দেশনা কঠিন বিষয়কেও আবিষ্কারের আনন্দে বদলে দিতে পারে।", "03 / Journalism": "০৩ / সাংবাদিকতা", "Witness. Question. Record.": "দেখি। প্রশ্ন করি। লিপিবদ্ধ করি।", "An editorial space for observation, public-interest reporting and the stories that shape everyday life.": "সমাজ পর্যবেক্ষণ, জনস্বার্থের সংবাদ এবং মানুষের দৈনন্দিন জীবন গড়ে তোলা গল্পের পরিসর।", "Newsroom / Current position": "সংবাদকক্ষ / বর্তমান দায়িত্ব", "News Editor": "বার্তা সম্পাদক", "Journalism begins with attention: listening carefully, noticing what others may overlook and documenting events with responsibility. My journalistic practice is informed by observation, diary-writing and an interest in social documentation.": "সাংবাদিকতার শুরু মনোযোগ দিয়ে—মন দিয়ে শোনা, অন্যের চোখ এড়িয়ে যাওয়া বিষয় খেয়াল করা এবং দায়িত্বশীলতার সঙ্গে ঘটনা লিপিবদ্ধ করা। পর্যবেক্ষণ, ডায়েরি লেখা ও সমাজের নানা বাস্তবতার প্রতি আগ্রহ আমার সাংবাদিকতার চর্চাকে সমৃদ্ধ করে।", "Reporting · Editing · Social documentation": "প্রতিবেদন · সম্পাদনা · সমাজচিত্র", "04 / University life & cultural journey": "০৪ / বিশ্ববিদ্যালয়জীবন ও সাংস্কৃতিক অভিযাত্রা", "Where creativity took shape.": "যেখানে সৃজনশীলতার শুরু", "Theatre and singing are part of the university-life chapter of this journey, rather than being presented as current professional credits.": "থিয়েটার ও সংগীতচর্চা আমার বিশ্ববিদ্যালয়জীবনের অংশ—বর্তমান পেশাগত কাজ হিসেবে নয়।", "An early chapter of learning, participation and creative exploration.": "শেখা, অংশগ্রহণ ও সৃজনশীল অনুসন্ধানের এক অধ্যায়।", "05 / Writing & literature": "০৫ / লেখালেখি ও সাহিত্য", "Words, kept alive.": "শব্দে বেঁচে থাকে ভাবনা", "Stories, poems, columns, essays and reflections — a literary archive designed to grow with the work.": "গল্প, কবিতা, কলাম, প্রবন্ধ ও ব্যক্তিগত উপলব্ধির সাহিত্যভুবন।", "Manuscript / Archive": "পাণ্ডুলিপি / সংকলন", "On the written page": "লেখার পাতায়", "Process / Photograph": "সৃজনপ্রক্রিয়া", "The writer at work": "লেখালেখির মুহূর্ত", "A glimpse into the personal process behind observation, thought and writing.": "পর্যবেক্ষণ, ভাবনা ও লেখার অন্তরঙ্গ মুহূর্তের এক ঝলক।", "Selected writings": "নির্বাচিত লেখা", "06 / Music & lyrics": "০৬ / সংগীত ও গীতিকথা", "Where words find rhythm.": "শব্দ যেখানে সুর খুঁজে পায়", "A dedicated space for lyrics, musical collaborations and broadcast-related work.": "গানের কথা, সংগীত-সহযোগিতা ও বেতার-সংশ্লিষ্ট কাজের পরিসর।", "Music / Lyrics / Voice": "সংগীত / গীতিকথা / কণ্ঠ", "A line can become a song.": "একটি পঙ্‌ক্তিই হয়ে উঠতে পারে গান।", "Lyricist": "গীতিকার",
+"FEATURED STORY": "নির্বাচিত গল্প",
+"SHORT STORY": "ছোটগল্প",
+"Selected writing · Short story": "নির্বাচিত লেখা · ছোটগল্প",
+"By Kamrujjaman Babu": "লেখক: কামরুজ্জামান বাবু",
+"A short story about dignity, work and the quiet weight of family responsibility.": "আত্মমর্যাদা, পেশার সম্মান ও পারিবারিক দায়িত্বের নীরব ভার নিয়ে একটি ছোটগল্প।",
+"Published on Bondhushava": "বন্ধুসভায় প্রকাশিত",
+"Read the story ↗": "গল্পটি পড়ুন ↗", "As a lyricist, I explore the connection between language, emotion and musical expression. This section is reserved for original lyrics, audio recordings, performance photographs and related creative collaborations.": "গীতিকার হিসেবে আমি ভাষা, অনুভূতি ও সুরের সংযোগ অন্বেষণ করি। এই অংশে আমার মৌলিক গানের কথা, অডিও, পরিবেশনার ছবি ও সৃজনশীল সহযোগিতার কাজ স্থান পাবে।", "07 / Theatre & screenwriting": "০৭ / নাটক ও চিত্রনাট্য", "Stories made visible.": "গল্পের দৃশ্যরূপ", "From the stage to the screen: dialogue, character conflict and the emotional architecture of a story.": "মঞ্চ থেকে পর্দা—সংলাপ, চরিত্রের দ্বন্দ্ব ও গল্পের আবেগময় নির্মাণ।", "Writing for performance.": "মঞ্চ ও পর্দার জন্য লেখা।", "My creative practice includes stage theatre, short-film screenwriting and my work as a playwright listed for NTV ↗. I am interested in the way dialogue reveals character, how conflict moves a story forward and how visual choices can deepen its meaning.": "তাঁর সৃজনচর্চায় রয়েছে মঞ্চনাটক, স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য এবং এনটিভির তালিকাভুক্ত নাট্যকার হিসেবে কাজ। সংলাপের ভেতর দিয়ে চরিত্রের প্রকাশ, দ্বন্দ্বের মধ্য দিয়ে গল্পের অগ্রযাত্রা এবং দৃশ্যভাষার তাৎপর্য তাঁকে আকৃষ্ট করে।", "As the founder of Gomti Nattaygosthi in Muradnagar, I am connected to the collaborative world of theatre and cultural activity.": "মুরাদনগরে গোমতী নাট্যগোষ্ঠীর প্রতিষ্ঠাতা হিসেবে আমি সম্মিলিত নাট্যচর্চা ও সাংস্কৃতিক কর্মকাণ্ডের সঙ্গে যুক্ত।", "Playwright": "নাট্যকার", "Listed for NTV": "এনটিভির তালিকাভুক্ত নাট্যকার", "DAHO / Inflammation": "দাহ / DAHO", "AYESHA": "আয়েশা", "DAHAN / Film synopsis": "দাহান / চলচ্চিত্রের কাহিনিসংক্ষেপ", "View synopsis ↗": "সিনপসিস দেখুন ↗", "Official FilmFreeway page ↗": "FilmFreeway-এ চলচ্চিত্রের পৃষ্ঠা ↗", "Creative writing": "সৃজনশীল লেখালেখি", "Stage theatre & short-film scripts": "মঞ্চনাটক ও স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য", "Gomti Nattaygosthi, Muradnagar": "গোমতী নাট্যগোষ্ঠী, মুরাদনগর", "DAHO নির্বাচিত ইতালির Cefalù Film Festival-এ": "ইতালির Cefalù Film Festival-এ নির্বাচিত দাহ", "08 / Achievements & recognition": "০৮ / অর্জন ও স্বীকৃতি", "Work acknowledged.": "কর্মের স্বীকৃতি।", "Recognition across film, culture and creative leadership.": "চলচ্চিত্র, সংস্কৃতি ও সৃজনশীল নেতৃত্বের স্বীকৃতি।", "01 / FILM RECOGNITION": "০১ / চলচ্চিত্রে স্বীকৃতি", "Calcutta International Cult Film Festival 2022 · Champion in the Inflammation category.": "ক্যালকাটা ইন্টারন্যাশনাল কাল্ট ফিল্ম ফেস্টিভ্যাল ২০২২ · ইনফ্লামেশন বিভাগে চ্যাম্পিয়ন।", "02 / FESTIVAL ARCHIVE": "০২ / চলচ্চিত্র উৎসব", "Third Bangladesh Short & Documentary Film Festival": "তৃতীয় বাংলাদেশ শর্ট অ্যান্ড ডকুমেন্টারি ফিল্ম ফেস্টিভ্যাল", "Bangladesh Shilpakala Academy · Drama and Film Department · First Prize": "বাংলাদেশ শিল্পকলা একাডেমি · নাট্য ও চলচ্চিত্র বিভাগ · প্রথম পুরস্কার", "09 / Creative archive": "০৯ / সৃজন-সংকলন", "A living body of work.": "সৃজনের চলমান ভুবন।", "A collection of creative work across writing, lyrics, theatre and cinema.": "লেখালেখি, গীতিকথা, নাট্যচর্চা ও চলচ্চিত্রের সৃজনসম্ভার।", "Writing": "লেখালেখি", "Short stories, poetry & essays": "ছোটগল্প, কবিতা ও প্রবন্ধ", "Lyrics": "গানের কথা", "Selected lyrics & recordings": "নির্বাচিত গীতিকথা ও রেকর্ডিং", "Theatre": "নাট্যচর্চা", "Stage works & scripts": "মঞ্চনাটক ও চিত্রনাট্য", "Screen": "চলচ্চিত্র", "DAHO and screenwriting": "দাহ ও চিত্রনাট্য", "10 / Contact & social": "১০ / যোগাযোগ", "Let’s begin": "শুরু হোক", "a conversation.": "একটি আলাপ।", "For educational, journalistic, literary, music, theatre and screen-related correspondence, connect through the profiles below.": "শিক্ষা, সাংবাদিকতা, সাহিত্য, সংগীত, নাট্যচর্চা ও চলচ্চিত্র-সংশ্লিষ্ট যোগাযোগের জন্য নিচের মাধ্যমে আমার সঙ্গে যুক্ত হতে পারেন।", "FilmFreeway — DAHO / Inflammation": "FilmFreeway — দাহ / DAHO", "View film page ↗": "চলচ্চিত্রের পৃষ্ঠা দেখুন ↗", "Education · Journalism · Literature · Music · Theatre · Cinema": "শিক্ষা · সাংবাদিকতা · সাহিত্য · সংগীত · নাটক · চলচ্চিত্র", "↑ TOP": "↑ ওপরে", "©": "©", "Md. Kamrujjaman Sarker": "মোঃ কামরুজ্জামান সরকার", "Archive / Coming collection": "সাহিত্য সংকলন", "Theatre and singing were part of my university years, alongside academic life.": "বিশ্ববিদ্যালয়জীবনে পড়াশোনার পাশাপাশি মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনশীল যাত্রার অংশ।", "A report in Dainik Alokito Shokal on DAHO’s selection for Italy’s Cefalù Film Festival.": "ইতালির Cefalù Film Festival-এ দাহ চলচ্চিত্র নির্বাচিত হওয়ার সংবাদ প্রকাশিত হয় দৈনিক আলোকিত সকাল-এ।", "Md. Kamrujjaman Sarker | Official Portfolio": "মোঃ কামরুজ্জামান সরকার | ব্যক্তিগত ওয়েবসাইট", "Md. Kamrujjaman Sarker.": "মোঃ কামরুজ্জামান সরকার।", "বিশ্ববিদ্যালয়জীবনে মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনশীল যাত্রার গুরুত্বপূর্ণ অংশ। সেই সময়ের সাংস্কৃতিক অংশগ্রহণ আজও আমার ভাবনা ও শিল্পবোধকে সমৃদ্ধ করে।": "বিশ্ববিদ্যালয়জীবনে মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনশীল যাত্রার গুরুত্বপূর্ণ অংশ। সেই সময়ের সাংস্কৃতিক অংশগ্রহণ আজও আমার ভাবনা ও শিল্পবোধকে সমৃদ্ধ করে।", "My creative practice includes stage theatre, short-film screenwriting and my work as a playwright listed for": "মঞ্চনাটক, স্বল্পদৈর্ঘ্য চলচ্চিত্রের চিত্রনাট্য এবং এনটিভির তালিকাভুক্ত নাট্যকার হিসেবে কাজ—এসবই আমার সৃজনচর্চার অংশ।", "I am interested in the way dialogue reveals character, how conflict moves a story forward and how visual choices can deepen its meaning.": "সংলাপের ভেতর দিয়ে চরিত্রের প্রকাশ, দ্বন্দ্বের মধ্য দিয়ে গল্পের অগ্রযাত্রা এবং দৃশ্যভাষার তাৎপর্য আমাকে আকৃষ্ট করে।", "Theatre and singing were part of his university years, alongside academic life.": "বিশ্ববিদ্যালয়জীবনে পড়াশোনার পাশাপাশি মঞ্চনাটক ও সংগীতচর্চা ছিল আমার সৃজনযাত্রার অংশ।", "Gopalnagar High School ↗": "গোপালনগর হাই স্কুল ↗", "Desherbarta24.com ↗": "Desherbarta24.com ↗", "Previous role": "পূর্ববর্তী দায়িত্ব", "Bangladesh Betar ↗": "বাংলাদেশ বেতার ↗", "NTV ↗": "এনটিভি ↗", "Listed for NTV ↗": "এনটিভির তালিকাভুক্ত নাট্যকার ↗", "”": "”", "MD.": "এমডি.", ". I am interested in the way dialogue reveals character, how conflict moves a story forward and how visual choices can deepen its meaning.": "। সংলাপের ভেতর দিয়ে চরিত্রের প্রকাশ, দ্বন্দ্বের মধ্য দিয়ে গল্পের অগ্রযাত্রা এবং দৃশ্যভাষার তাৎপর্য আমাকে আকৃষ্ট করে।"};
 const langButton = document.getElementById('langToggle');
 const originalText = new Map();
 let currentLang = 'en';
@@ -207,4 +955,55 @@ function setLanguage(lang) {
   });
 }
 langButton.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'bn' : 'en'));
-</script></body></html>
+</script>
+<div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Full size image viewer">
+  <button class="image-lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+  <img id="image-lightbox-preview" alt="Full size image"/>
+</div>
+
+<script>
+(() => {
+  const lightbox = document.getElementById("image-lightbox");
+  const preview = document.getElementById("image-lightbox-preview");
+  const closeButton = lightbox.querySelector(".image-lightbox-close");
+
+  function closeLightbox() {
+    lightbox.classList.remove("active");
+    preview.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", (event) => {
+    const img = event.target.closest("img");
+
+    if (!img || img.closest("#image-lightbox")) return;
+
+    const source = img.getAttribute("src") || "";
+
+    // Keep the main hero portrait unchanged.
+    if (source.split("/").pop() === "hero-kamrujjaman.jpg") return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    preview.src = img.currentSrc || img.src;
+    preview.alt = img.alt || "Full size image";
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }, true);
+
+  closeButton.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lightbox.classList.contains("active")) {
+      closeLightbox();
+    }
+  });
+})();
+</script>
+
+</body></html>
